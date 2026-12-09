@@ -1,29 +1,18 @@
-# User-based restrict editing and approval workflow in Angular DOCX Editor (Document Editor)
+# Track changes support in RTF document in Angular DOCX Editor (Document Editor)
 
-This sample demonstrates the user-based document restrictions and approval workflows of the [Syncfusion&reg; Angular DOCX Editor](https://www.syncfusion.com/angular-components/word-processor?utm_source=github&utm_medium=listing&utm_campaign=github-angular-docx-editor-examples) (Document Editor). The loaded Adventure Works Cycles document contains user-based editable ranges for Nancy's price values, and each user's restrictions are applied on the fly when a user is selected from the dropdown.
-
-## Demo
-
-* **Nancy** (nancy@example.com) – Price Editor: can edit only the price values that are marked as editable ranges for her in the loaded document.
-* **Andrew** (andrew@example.com) – Reviewer: all edits are tracked as revisions (`RevisionsOnly` protection), and he cannot accept or reject revisions.
-* **Steven** (steven@example.com) – Commenter: can insert comments only (`CommentsOnly` protection) and cannot edit the document content.
-* **Michael** (michael@example.com) – Editor: full editing access on the entire document (no protection applied) and reviews the tracked changes.
-* **Laura** (laura@example.com) – Viewer: read-only access to the document.
-
-Select a user in the dropdown to switch the document restrictions between the roles, and use the table above the dropdown to see each user's permissions at a glance.
-
-![User-based-restriction-in-JavaScript-DOCX-Editor](./images/User-based-restriction-in-JavaScript-DOCX-Editor.gif)
+This sample demonstrates the track changes support in RTF document in the [Syncfusion&reg; Angular DOCX Editor](https://www.syncfusion.com/angular-components/word-processor?utm_source=github&utm_medium=listing&utm_campaign=github-angular-docx-editor-examples) (Document Editor).
 
 ## How it works
 
-1. The sample loads the Adventure Works Cycles SFDT document from `assets/data-document-protection.json`. The attached SFDT already holds the user-based editable ranges (Nancy's price values) along with a ReadOnly protection (hash and salt), so it opens in the protected mode.
-2. When a user is selected, the previous document protection is stopped and the protection type of the new user is enforced through `documentEditor.editorModule.enforceProtection`:
-   * `RevisionsOnly` – for Andrew, so all his edits are tracked.
-   * `CommentsOnly` – for Steven, so he can only add comments.
-   * `NoProtection` – for Michael, so he has full editing access.
-   * `ReadOnly` – for Nancy (only her editable ranges can be edited) and Laura (no editable ranges, so the document is fully read-only).
-3. For Laura, the container is also set to read-only (`documentEditor.isReadOnly = true`), so the document content cannot be modified.
-4. The approval workflow is demonstrated with the `beforeAcceptRejectChanges` event of the Document Editor: Andrew's accept/reject actions are cancelled, so the tracked changes can only be approved by a user with approval rights (Michael).
+1. The Document Editor preserves all revisions while importing the RTF document.
+
+2. You can review the tracked changes in the imported document using the revision pane and verify that all insertions, deletions, and formatting changes are retained.
+
+3. After making additional changes, save or export the document in RTF format. The existing revisions, along with any new tracked changes, are preserved in the exported RTF document.
+
+4. Open the exported RTF document again in the Document Editor or Microsoft Word to verify that the tracked changes are maintained throughout the import and export process.
+
+5. This demonstrates the Document Editor's support for preserving revisions (tracked changes) during both RTF import and RTF export operations.
 
 ## How to run this sample
 
@@ -38,13 +27,6 @@ Select a user in the dropdown to switch the document restrictions between the ro
 
    ```
    npm start
-   ```
+   ```   
 
-4. Select a user in the dropdown to apply that user's document restrictions:
-   * Nancy – try editing a price value (allowed) and any other text (blocked).
-   * Andrew – type anywhere; the edits appear as tracked changes, and the accept/reject actions are cancelled.
-   * Steven – insert comments from the Review tab; editing the content is blocked.
-   * Michael – edit and format anywhere, and accept or reject Andrew's revisions.
-   * Laura – the document is read-only; the content cannot be modified.
-
-> Note: The sample uses the Syncfusion demo web service (`https://document.syncfusion.com/web-services/docx-editor/api/documenteditor/`) for demo purposes. For production, set up your own web service as described in the [web services documentation](https://help.syncfusion.com/document-processing/word/word-processor/angular/web-services-overview?utm_source=github&utm_medium=listing&utm_campaign=github-angular-docx-editor-examples).
+> Note: The sample uses the Syncfusion demo web service (`http://localhost:62870/api/documenteditor/`) for demo purposes. For production, set up your own web service as described in the [web services documentation](https://help.syncfusion.com/document-processing/word/word-processor/angular/web-services-overview?utm_source=github&utm_medium=listing&utm_campaign=github-angular-docx-editor-examples).
