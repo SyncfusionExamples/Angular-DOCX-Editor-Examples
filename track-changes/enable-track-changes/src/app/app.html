@@ -1,0 +1,19 @@
+<div class="sample-header">
+  <h1>Track changes support in RTF document in Angular DOCX Editor</h1>
+</div>
+<div class="sample-content">
+  <div class="editor-holder">
+    <ejs-documenteditorcontainer
+      #documentEditorContainer
+      serviceUrl="http://localhost:62870/api/documenteditor/"
+      height="590px"
+      style="display: block"
+      [enableToolbar]="true"
+      toolbarMode="Ribbon"
+      enableTrackChanges="true"
+      [fileMenuItems]="fileMenuItems" 
+      (fileMenuItemClick)="fileMenuItemClick($event)"
+      (created)="onCreated()">
+    </ejs-documenteditorcontainer>
+  </div>
+</div>
