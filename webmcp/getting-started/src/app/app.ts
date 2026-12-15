@@ -9,6 +9,10 @@ import {
 
 import { WebMcp, DocumentEditorWebMcp } from '@syncfusion/ej2-webmcp';
 WebMcp.Inject(DocumentEditorWebMcp);
+// Tools that change or export the document need user approval on browser WebMCP; without onApprove they are hidden.
+WebMcp.configure({
+  onApprove: (request) => window.confirm(`Allow the AI to run "${request.tool}"?`)
+});
 
 @Component({
     selector: 'app-root',
@@ -37,7 +41,7 @@ export class App implements AfterViewInit {
     setTimeout(() => {
         if (this.container?.documentEditor) {
             this.container.documentEditor.documentName = 'WebMCP Tool Demo';
-            WebMcp.register(this.container.documentEditor, { name: 'container' });
+            WebMcp.register(this.container.documentEditor, { name: 'container', allowRawDataRead: true, enabledTools: DocumentEditorWebMcp.catalog(this.container.documentEditor).map(t => t.name) });
         }
         document.title = 'WebMCP Tool Demo - DocumentEditorContainer';
     });
